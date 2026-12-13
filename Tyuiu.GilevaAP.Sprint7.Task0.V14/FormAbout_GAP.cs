@@ -10,11 +10,15 @@ using System.Windows.Forms;
 
 namespace Tyuiu.GilevaAP.Sprint7.Task0.V14
 {
-    public partial class FormAbout : Form
+    public partial class FormAbout_GAP : Form
     {
-        public FormAbout()
+        public FormAbout_GAP()
         {
             InitializeComponent();
+        }
+        private void buttonOK_GAP_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

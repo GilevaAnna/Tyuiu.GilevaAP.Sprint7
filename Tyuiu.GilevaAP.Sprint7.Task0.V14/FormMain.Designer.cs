@@ -92,17 +92,18 @@
             MenuItemFile_GAP.Name = "MenuItemFile_GAP";
             MenuItemFile_GAP.Size = new Size(90, 36);
             MenuItemFile_GAP.Text = "Файл";
+            MenuItemFile_GAP.ToolTipText = "Действия с файлом";
             // 
             // MenuItemOpen_GAP
             // 
             MenuItemOpen_GAP.Name = "MenuItemOpen_GAP";
-            MenuItemOpen_GAP.Size = new Size(359, 44);
+            MenuItemOpen_GAP.Size = new Size(313, 44);
             MenuItemOpen_GAP.Text = "Открыть CSV";
             // 
             // MenuItemSave_GAP
             // 
             MenuItemSave_GAP.Name = "MenuItemSave_GAP";
-            MenuItemSave_GAP.Size = new Size(359, 44);
+            MenuItemSave_GAP.Size = new Size(313, 44);
             MenuItemSave_GAP.Text = "Сохранить CSV";
             // 
             // MenuItemHelp_GAP
@@ -111,18 +112,22 @@
             MenuItemHelp_GAP.Name = "MenuItemHelp_GAP";
             MenuItemHelp_GAP.Size = new Size(126, 36);
             MenuItemHelp_GAP.Text = "Справка";
+            MenuItemHelp_GAP.ToolTipText = "Подсказка";
             // 
             // MenuItemGuide_GAP
             // 
             MenuItemGuide_GAP.Name = "MenuItemGuide_GAP";
             MenuItemGuide_GAP.Size = new Size(451, 44);
             MenuItemGuide_GAP.Text = "Руководство пользователя ";
+            MenuItemGuide_GAP.Click += MenuItemGuide_GAP_Click;
             // 
             // MenuItemAbout_GAP
             // 
             MenuItemAbout_GAP.Name = "MenuItemAbout_GAP";
             MenuItemAbout_GAP.Size = new Size(183, 36);
             MenuItemAbout_GAP.Text = "О программе";
+            MenuItemAbout_GAP.ToolTipText = "Информация о программе";
+            MenuItemAbout_GAP.Click += MenuItemAbout_GAP_Click;
             // 
             // buttonOpenFile_GAP
             // 
@@ -131,7 +136,9 @@
             buttonOpenFile_GAP.Size = new Size(188, 46);
             buttonOpenFile_GAP.TabIndex = 1;
             buttonOpenFile_GAP.Text = "Открыть CSV";
+            toolTipInfo_GAP.SetToolTip(buttonOpenFile_GAP, "Открыть нужный файл");
             buttonOpenFile_GAP.UseVisualStyleBackColor = true;
+            buttonOpenFile_GAP.Click += buttonOpenFile_GAP_Click;
             // 
             // buttonSaveFile_GAP
             // 
@@ -140,7 +147,9 @@
             buttonSaveFile_GAP.Size = new Size(208, 46);
             buttonSaveFile_GAP.TabIndex = 2;
             buttonSaveFile_GAP.Text = "Сохранить CSV";
+            toolTipInfo_GAP.SetToolTip(buttonSaveFile_GAP, " Сохранить нужный файл");
             buttonSaveFile_GAP.UseVisualStyleBackColor = true;
+            buttonSaveFile_GAP.Click += buttonSaveFile_GAP_Click;
             // 
             // buttonSortTime_GAP
             // 
@@ -149,7 +158,9 @@
             buttonSortTime_GAP.Size = new Size(169, 46);
             buttonSortTime_GAP.TabIndex = 3;
             buttonSortTime_GAP.Text = "Сортировать ";
+            toolTipInfo_GAP.SetToolTip(buttonSortTime_GAP, "Сортировать таблицу по времени");
             buttonSortTime_GAP.UseVisualStyleBackColor = true;
+            buttonSortTime_GAP.Click += buttonSortTime_GAP_Click;
             // 
             // buttonStatistics_GAP
             // 
@@ -158,7 +169,9 @@
             buttonStatistics_GAP.Size = new Size(150, 46);
             buttonStatistics_GAP.TabIndex = 4;
             buttonStatistics_GAP.Text = "Статистика";
+            toolTipInfo_GAP.SetToolTip(buttonStatistics_GAP, "Показывает диаграмму по таблице");
             buttonStatistics_GAP.UseVisualStyleBackColor = true;
+            buttonStatistics_GAP.Click += buttonStatistics_GAP_Click;
             // 
             // labelSearch_GAP
             // 
@@ -175,13 +188,16 @@
             textBoxSearch_GAP.Name = "textBoxSearch_GAP";
             textBoxSearch_GAP.Size = new Size(267, 39);
             textBoxSearch_GAP.TabIndex = 6;
+            textBoxSearch_GAP.TextChanged += textBoxSearch_GAP_TextChanged;
             // 
             // dataGridViewRoutes_GAP
             // 
             dataGridViewRoutes_GAP.AllowUserToAddRows = false;
+            dataGridViewRoutes_GAP.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridViewRoutes_GAP.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewRoutes_GAP.Location = new Point(0, 95);
             dataGridViewRoutes_GAP.Name = "dataGridViewRoutes_GAP";
+            dataGridViewRoutes_GAP.RowHeadersVisible = false;
             dataGridViewRoutes_GAP.RowHeadersWidth = 82;
             dataGridViewRoutes_GAP.Size = new Size(1129, 612);
             dataGridViewRoutes_GAP.TabIndex = 7;
@@ -219,6 +235,7 @@
             buttonDeleteRoute_GAP.TabIndex = 16;
             buttonDeleteRoute_GAP.Text = "Удалить";
             buttonDeleteRoute_GAP.UseVisualStyleBackColor = true;
+            buttonDeleteRoute_GAP.Click += buttonDeleteRoute_GAP_Click;
             // 
             // buttonAddRoute_GAP
             // 
@@ -228,53 +245,54 @@
             buttonAddRoute_GAP.TabIndex = 15;
             buttonAddRoute_GAP.Text = "Добавить";
             buttonAddRoute_GAP.UseVisualStyleBackColor = true;
+            buttonAddRoute_GAP.Click += buttonAddRoute_GAP_Click;
             // 
             // comboBoxInputType_GAP
             // 
             comboBoxInputType_GAP.FormattingEnabled = true;
-            comboBoxInputType_GAP.Location = new Point(239, 38);
+            comboBoxInputType_GAP.Location = new Point(239, 49);
             comboBoxInputType_GAP.Name = "comboBoxInputType_GAP";
             comboBoxInputType_GAP.Size = new Size(242, 40);
             comboBoxInputType_GAP.TabIndex = 14;
             // 
             // textBoxInputTime_GAP
             // 
-            textBoxInputTime_GAP.Location = new Point(239, 331);
+            textBoxInputTime_GAP.Location = new Point(239, 338);
             textBoxInputTime_GAP.Name = "textBoxInputTime_GAP";
             textBoxInputTime_GAP.Size = new Size(242, 39);
             textBoxInputTime_GAP.TabIndex = 12;
             // 
             // textBoxInputEnd_GAP
             // 
-            textBoxInputEnd_GAP.Location = new Point(239, 271);
+            textBoxInputEnd_GAP.Location = new Point(239, 278);
             textBoxInputEnd_GAP.Name = "textBoxInputEnd_GAP";
             textBoxInputEnd_GAP.Size = new Size(242, 39);
             textBoxInputEnd_GAP.TabIndex = 11;
             // 
             // textBoxInputStart_GAP
             // 
-            textBoxInputStart_GAP.Location = new Point(239, 214);
+            textBoxInputStart_GAP.Location = new Point(239, 221);
             textBoxInputStart_GAP.Name = "textBoxInputStart_GAP";
             textBoxInputStart_GAP.Size = new Size(242, 39);
             textBoxInputStart_GAP.TabIndex = 10;
             // 
             // textBoxInputNote_GAP
             // 
-            textBoxInputNote_GAP.Location = new Point(239, 388);
+            textBoxInputNote_GAP.Location = new Point(239, 395);
             textBoxInputNote_GAP.Name = "textBoxInputNote_GAP";
             textBoxInputNote_GAP.Size = new Size(242, 39);
             textBoxInputNote_GAP.TabIndex = 9;
             // 
             // textBoxInputDate_GAP
             // 
-            textBoxInputDate_GAP.Location = new Point(239, 155);
+            textBoxInputDate_GAP.Location = new Point(239, 162);
             textBoxInputDate_GAP.Name = "textBoxInputDate_GAP";
             textBoxInputDate_GAP.Size = new Size(242, 39);
             textBoxInputDate_GAP.TabIndex = 8;
             // 
             // textBoxInputNumber_GAP
             // 
-            textBoxInputNumber_GAP.Location = new Point(239, 98);
+            textBoxInputNumber_GAP.Location = new Point(239, 105);
             textBoxInputNumber_GAP.Name = "textBoxInputNumber_GAP";
             textBoxInputNumber_GAP.Size = new Size(242, 39);
             textBoxInputNumber_GAP.TabIndex = 7;
@@ -400,6 +418,7 @@
             MainMenuStrip = menuStripMain_GAP;
             Name = "FormMain_GAP";
             Text = "Городской транспорт | Спринт 7 | Таск 0 | Вариант 14 | Гилёва А. П.";
+            Load += FormMain_GAP_Load;
             menuStripMain_GAP.ResumeLayout(false);
             menuStripMain_GAP.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewRoutes_GAP).EndInit();

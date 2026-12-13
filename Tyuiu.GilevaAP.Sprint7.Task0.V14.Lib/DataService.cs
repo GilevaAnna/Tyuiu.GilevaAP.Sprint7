@@ -57,8 +57,10 @@ namespace Tyuiu.GilevaAP.Sprint7.Task0.V14.Lib
             
             for (int i = 1; i < matrix.GetLength(0); i++)
             {
-                int time = Convert.ToInt32(matrix[i, 5]); // время находится в 6-й колонке 
-                sum += time;
+                if (int.TryParse(matrix[i, 5], out int time)) // время находится в 6-й колонке 
+                {
+                    sum += time;
+                }
             }
             return sum;
         }
@@ -74,35 +76,39 @@ namespace Tyuiu.GilevaAP.Sprint7.Task0.V14.Lib
         }
         public int GetMinTime(string[,] matrix)
         {
-            if (matrix.GetLength(0) <= 1) return 0; // если нет данных, возвращаем 0
-            int min = Convert.ToInt32(matrix[1, 5]); // начинаем с первого элемента данных
-            for (int i = 2; i < matrix.GetLength(0); i++)
+            int min = int.MaxValue;
+            bool found = false;
+
+            for (int i = 1; i < matrix.GetLength(0); i++)
             {
-                int current = Convert.ToInt32(matrix[i, 5]);
-                if (current < min)
+                if (int.TryParse(matrix[i, 5], out int current))
                 {
-                    min = current;
+                    if (current < min) min = current;
+                    found = true;
                 }
             }
-            return min;
+
+            return found ? min : 0;
         }
+
         public int GetMaxTime(string[,] matrix)
         {
-            if (matrix.GetLength(0) <= 1) return 0; // если нет данных, возвращаем 0
-            int max = Convert.ToInt32(matrix[1, 5]); // начинаем с первого элемента данных
-            for (int i = 2; i < matrix.GetLength(0); i++)
+            int max = int.MinValue;
+            bool found = false;
+
+            for (int i = 1; i < matrix.GetLength(0); i++)
             {
-                int current = Convert.ToInt32(matrix[i, 5]);
-                if (current > max)
+                if (int.TryParse(matrix[i, 5], out int current))
                 {
-                    max = current;
+                    if (current > max) max = current;
+                    found = true;
                 }
             }
-            return max;
+
+            return found ? max : 0;
         }
     }
 }
-    
-            
-    
-               
+
+
+
