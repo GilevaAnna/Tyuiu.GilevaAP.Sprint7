@@ -18,9 +18,10 @@ namespace Tyuiu.GilevaAP.Sprint7.Task0.V14
             for (int i = 0; i < 7; i++)
             {
                 dataGridViewRoutes_GAP.Columns[i].HeaderText = headers[i];
-                comboBoxInputType_GAP.Items.AddRange(new string[] { "Автобус", "Трамвай", "Троллейбус", "Маршрутное такси" });
-                comboBoxInputType_GAP.SelectedIndex = 0;
+                
             }
+            comboBoxInputType_GAP.Items.AddRange(new string[] { "Автобус", "Трамвай", "Троллейбус", "Маршрутное такси" });
+            comboBoxInputType_GAP.SelectedIndex = 0;
         }
 
         private void buttonOpenFile_GAP_Click(object sender, EventArgs e)
